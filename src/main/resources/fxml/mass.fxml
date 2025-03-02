@@ -1,0 +1,44 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<ScrollPane fx:id="scrollPane"
+	fx:controller="com.app.view.controllers.MassScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<VBox fx:id="content"
+		styleClass="content-box">
+
+		<VBox fx:id="fieldContainer"
+			spacing="10"
+			alignment="CENTER"/>
+		
+		<HBox fx:id="buttonBox"
+			styleClass="horizontal-box">
+
+			<Button fx:id="returnButton"
+				text="wróć"
+				minWidth="100"
+				maxWidth="100"
+				prefHeight="30"
+				onAction="#handleReturn"/>
+
+			<Button fx:id="saveButton"
+				text="zapisz"
+				minWidth="100"
+				maxWidth="100"
+				prefHeight="30"
+				onAction="#handleSave"/>
+
+		</HBox>
+
+		<Label fx:id="errorLabel"
+			minWidth="400"
+			maxWidth="400"
+			styleClass="error-label"/>
+			
+	</VBox>
+	
+</ScrollPane>

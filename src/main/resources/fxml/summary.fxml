@@ -1,0 +1,86 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:controller="com.app.view.controllers.SummaryScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<!-- header -->
+	<top>
+		<fx:include source="header.fxml"/>
+	</top>
+
+	<!-- content -->
+	<center>
+		<ScrollPane fx:id="scrollPane">
+			<VBox fx:id="content"
+				styleClass="content-box">
+
+				<!-- date -->
+				<HBox fx:id="dateBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="startingDateBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="startingDateLabel"
+							text="data początkowa"
+							styleClass="field-label"/>
+
+						<DatePicker fx:id="startingDatePicker"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+
+					<VBox fx:id="endingDateBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="endingDateLabel"
+							text="data początkowa"
+							styleClass="field-label"/>
+
+						<DatePicker fx:id="endingDatePicker"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+
+				</HBox>
+
+				<!-- product -->
+				<VBox fx:id="productBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+				
+					<Label fx:id="productLabel"
+						text="produkt"
+						styleClass="field-label"/>
+
+					<ComboBox fx:id="productComboBox"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- generate button -->
+				<Button fx:id="generateButton"
+					text="generuj podsumowanie"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleGenerate"/>
+
+			</VBox>
+		</ScrollPane>
+	</center>
+
+</BorderPane>

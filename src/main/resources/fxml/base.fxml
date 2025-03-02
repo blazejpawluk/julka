@@ -1,0 +1,81 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:controller="com.app.view.controllers.BaseScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<!-- header -->
+	<top>
+		<fx:include source="header.fxml"/>
+	</top>
+
+	<!-- content -->
+	<center>
+		<ScrollPane fx:id="scrollPane">
+			<VBox fx:id="content"
+				styleClass="content-box">
+
+				<!-- product -->
+				<Button fx:id="productButton"
+					text="produkty"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleProduct"/>
+
+				<!-- appearance -->
+				<Button fx:id="appearanceButton"
+					text="wygląd zewnętrzny"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleAppearance"/>
+
+				<!-- structure -->
+				<Button fx:id="structureButton"
+					text="struktura miękiszu"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleStructure"/>
+
+				<!-- taste -->
+				<Button fx:id="tasteButton"
+					text="smak"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleTaste"/>
+
+				<!-- smell -->
+				<Button fx:id="smellButton"
+					text="zapach"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleSmell"/>
+
+				<!-- packaging -->
+				<Button fx:id="packagingButton"
+					text="poprawność opakowania"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handlePackaging"/>
+
+				<!-- users -->
+				<Button fx:id="usersButton"
+					text="pracownicy"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleUsers"/>
+
+			</VBox>
+		</ScrollPane>
+	</center>
+
+</BorderPane>

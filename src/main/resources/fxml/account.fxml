@@ -1,0 +1,97 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:controller="com.app.view.controllers.AccountScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<!-- header -->
+	<top>
+		<fx:include source="header.fxml"/>
+	</top>
+
+	<!-- content -->
+	<center>
+		<ScrollPane fx:id="scrollPane">
+			<VBox fx:id="content"
+				styleClass="content-box">
+
+				<!-- login -->
+				<VBox fx:id="loginBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+
+					<Label fx:id="loginLabel"
+						text="login"
+						styleClass="field-label"/>
+
+					<TextField fx:id="loginField"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- password -->
+				<Button fx:id="changePasswordButton"
+					text="zmień hasło"
+					minWidth="150"
+					maxWidth="150"
+					onAction="#handlePasswordChange"/>
+
+				<!-- name -->
+				<VBox fx:id="nameBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+
+					<Label fx:id="nameLabel"
+						text="imię"
+						styleClass="field-label"/>
+
+					<TextField fx:id="nameField"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- surname -->
+				<VBox fx:id="surnameBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+
+					<Label fx:id="surnameLabel"
+						text="nazwisko"
+						styleClass="field-label"/>
+
+					<TextField fx:id="surnameField"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- save changes -->
+				<Button fx:id="saveChangesButton"
+					text="zapisz zmiany"
+					minWidth="150"
+					maxWidth="150"
+					prefHeight="30"
+					onAction="#handleSaveChanges"/>
+
+				<!-- error label -->
+				<Label fx:id="errorLabel"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="error-label"/>
+
+			</VBox>
+		</ScrollPane>
+	</center>
+
+</BorderPane>

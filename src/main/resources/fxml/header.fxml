@@ -1,0 +1,42 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox fx:id="header"
+	fx:controller="com.app.view.components.Header"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css"
+	prefHeight="70"
+	styleClass="header">
+
+	<Button fx:id="summaryButton"
+		text="podsumowanie"
+		prefHeight="60"
+		onAction="#summaryClicked"
+		styleClass="header-button"/>
+
+	<Button fx:id="reportButton"
+		text="raport"
+		prefHeight="60"
+		onAction="#reportClicked"
+		styleClass="header-button"/>
+
+	<Button fx:id="baseButton"
+		text="baza danych"
+		prefHeight="60"
+		onAction="#baseClicked"
+		styleClass="header-button"/>
+
+	<Button fx:id="accountButton"
+		text="konto"
+		prefHeight="60"
+		onAction="#accountClicked"
+		styleClass="header-button"/>
+
+	<Button fx:id="logOutButton"
+		text="wyloguj"
+		prefHeight="60"
+		onAction="#logOutClicked"
+		styleClass="header-button"/>
+
+	</HBox>

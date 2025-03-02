@@ -1,0 +1,275 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:controller="com.app.view.controllers.ReportScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<!-- header -->
+	<top>
+		<fx:include source="header.fxml"/>
+	</top>
+
+	<!-- content -->
+	<center>
+		<ScrollPane fx:id="scrollPane">
+			<VBox fx:id="content"
+				styleClass="content-box">
+
+				<!-- date -->
+				<HBox fx:id="timeBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="dateBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="dateLabel"
+							text="data"
+							styleClass="field-label"/>
+
+						<DatePicker fx:id="datePicker"
+							prefHeight="30"
+							minWidth="230"
+							maxWidth="230"/>
+
+					</VBox>
+
+					<VBox fx:id="productionShiftBox"
+						styleClass="labelled-field">
+					
+						<Label fx:id="productionShiftLabel"
+							text="zmiana produkcyjna"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="productionShiftComboBox"
+							minWidth="150"
+							maxWidth="150"
+							prefHeight="30"/>
+					
+					</VBox>
+
+				</HBox>
+
+				<!-- product -->
+				<VBox fx:id="productBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+				
+					<Label fx:id="productLabel"
+						text="produkt"
+						styleClass="field-label"/>
+
+					<ComboBox fx:id="productComboBox"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- appearance -->
+				<HBox fx:id="appearanceOptionBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="appearanceBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="appearanceLabel"
+							text="wygląd zewnętrzny"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="appearanceComboBox"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+				
+					<TextField fx:id="appearanceOtherField"
+						minWidth="190"
+						maxWidth="190"
+						prefHeight="30"/>
+
+				</HBox>
+
+				<!-- structure -->
+				<HBox fx:id="structureOptionBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="structureBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="structureLabel"
+							text="struktura miękiszu"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="structureComboBox"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+				
+					<TextField fx:id="structureOtherField"
+						minWidth="190"
+						maxWidth="190"
+						prefHeight="30"/>
+
+				</HBox>
+
+				<!-- taste -->
+				<HBox fx:id="tasteOptionBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="tasteBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="tasteLabel"
+							text="smak"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="tasteComboBox"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+				
+					<TextField fx:id="tasteOtherField"
+						minWidth="190"
+						maxWidth="190"
+						prefHeight="30"/>
+
+				</HBox>
+
+				<!-- smell -->
+				<HBox fx:id="smellOptionBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="smellBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="smellLabel"
+							text="zapach"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="smellComboBox"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+				
+					<TextField fx:id="smellOtherField"
+						minWidth="190"
+						maxWidth="190"
+						prefHeight="30"/>
+
+				</HBox>
+
+				<!-- pakckaging -->
+				<CheckBox fx:id="packagingCheckBox"
+					text="opakowanie"/>
+
+				<!-- pakckage validity -->
+				<HBox fx:id="packageValidityOptionBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="packageValidityBox"
+						styleClass="labelled-field">
+
+						<Label fx:id="packageValidityLabel"
+							text="poprawność opakowania"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="packageValidityComboBox"
+							prefHeight="30"
+							minWidth="190"
+							maxWidth="190"/>
+
+					</VBox>
+				
+					<TextField fx:id="packageValidityOtherField"
+						minWidth="190"
+						maxWidth="190"
+						prefHeight="30"/>
+
+				</HBox>
+
+				<!-- masses -->
+				<Button fx:id="massMeasurementButton"
+					text="pomiar masy"
+					prefHeight="30"
+					onAction="#inputMasses"/>
+
+				<!-- user -->
+				<HBox fx:id="userBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="horizontal-box">
+
+					<VBox fx:id="userShiftBox"
+						styleClass="labelled-field">
+					
+						<Label fx:id="userLabel"
+							text="technolog"
+							styleClass="field-label"/>
+
+						<TextField fx:id="userField"
+							minWidth="230"
+							maxWidth="230"
+							prefHeight="30"/>
+
+					</VBox>
+
+					<VBox fx:id="userShiftBox"
+						styleClass="labelled-field">
+					
+						<Label fx:id="userShiftLabel"
+							text="zmiana technologa"
+							styleClass="field-label"/>
+
+						<ComboBox fx:id="userShiftComboBox"
+							minWidth="150"
+							maxWidth="150"
+							prefHeight="30"/>
+
+					</VBox>
+
+				</HBox>
+
+				<!-- accept -->
+				<CheckBox fx:id="acceptedCheckBox"
+					text="produkt zwolniony do wydania"/>
+
+				<!-- save -->
+				<Button fx:id="saveButton"
+					text="zapisz raport"
+					prefHeight="30"
+					onAction="#saveReport"/>
+
+				<!-- error label -->
+				<Label fx:id="errorLabel"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="error-label"/>
+
+			</VBox>
+		</ScrollPane>
+	</center>
+
+</BorderPane>

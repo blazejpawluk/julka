@@ -1,0 +1,76 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<VBox fx:controller="com.app.view.controllers.LoginScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css"
+	styleClass="content-box">
+
+	<!-- login -->
+	<VBox fx:id="loginBox"
+		minWidth="300"
+		maxWidth="300"
+		styleClass="labelled-field">
+
+		<Label fx:id="loginLabel" 
+			text="login"
+			styleClass="field-label"/>
+		<TextField fx:id="loginField"
+			promptText="login"
+			minWidth="300"
+			maxWidth="300"
+			prefHeight="30"/>
+
+	</VBox>
+
+	<!-- password -->
+	<VBox fx:id="passwordBox"
+		minWidth="300"
+		maxWidth="300"
+		styleClass="labelled-field">
+
+		<Label fx:id="passwordLabel" 
+			text="hasło"
+			styleClass="field-label"/>
+
+		<StackPane fx:id="passwordField"
+			alignment="CENTER_RIGHT">
+
+			<PasswordField fx:id="hiddenPasswordField"
+				promptText="hasło"
+				minWidth="300"
+				maxWidth="300"
+				prefHeight="30"/>
+
+			<TextField fx:id="visiblePasswordField"
+				promptText="hasło"
+				minWidth="300"
+				maxWidth="300"
+				prefHeight="30"/>
+
+			<CheckBox fx:id="togglePasswordVisibility"
+				onAction="#passwordVisibilityToggled"
+				styleClass="toggle-visibility">
+				<graphic>
+					<ImageView fx:id="togglePasswordVisibilityImage"
+						fitWidth="30"
+						fitHeight="30"/>
+				</graphic>
+			</CheckBox>
+
+		</StackPane>
+
+	</VBox>
+
+	<!-- log in button -->
+	<Button fx:id="loginButton"
+		prefHeight="30"
+		text="zaloguj"
+		onAction="#handleLogIn"/>
+
+	<Label fx:id="errorLabel"
+		styleClass="error-label"/>
+
+</VBox>
