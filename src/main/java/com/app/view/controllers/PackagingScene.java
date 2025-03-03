@@ -88,6 +88,7 @@ public class PackagingScene {
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nową poprawność opakowania: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.PACKAGING);
 				} else {
+					packageValidityService.deletePackageValidity(chosenPackageValidity);
 					packageValidityService.updatePackageValidity(chosenPackageValidity, nameField.getText());
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Edytowano poprawność opakowania: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.PACKAGING);

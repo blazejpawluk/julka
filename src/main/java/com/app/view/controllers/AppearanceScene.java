@@ -88,6 +88,7 @@ public class AppearanceScene {
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nowy wygląd zewnętrzny: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.APPEARANCE);
 				} else {
+					appearanceService.deleteAppearance(chosenAppearance);
 					appearanceService.updateAppearance(chosenAppearance, nameField.getText());
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Edytowano wygląd zewnętrzny: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.APPEARANCE);

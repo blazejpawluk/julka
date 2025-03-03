@@ -152,6 +152,7 @@ public class ReportScene {
 		});
 
 		ObservableList<String> appearanceValues = FXCollections.observableArrayList(appearanceService.findAllNames());
+		appearanceValues.add("inny");
 		appearanceComboBox.setItems(appearanceValues);
 		appearanceComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
 			if(newValue.equals("inny")) {
@@ -174,6 +175,7 @@ public class ReportScene {
 		});
 
 		ObservableList<String> structureValues = FXCollections.observableArrayList(structureService.findAllNames());
+		structureValues.add("inna");
 		structureComboBox.setItems(structureValues);
 		structureComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
 			if(newValue.equals("inna")) {
@@ -196,6 +198,7 @@ public class ReportScene {
 		});
 
 		ObservableList<String> tasteValues = FXCollections.observableArrayList(tasteService.findAllNames());
+		tasteValues.add("inny");
 		tasteComboBox.setItems(tasteValues);
 		tasteComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
 			if(newValue.equals("inny")) {
@@ -218,6 +221,7 @@ public class ReportScene {
 		});
 
 		ObservableList<String> smellValues = FXCollections.observableArrayList(smellService.findAllNames());
+		smellValues.add("inny");
 		smellComboBox.setItems(smellValues);
 		smellComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
 			if(newValue.equals("inny")) {
@@ -260,6 +264,7 @@ public class ReportScene {
 
 		packageValidityComboBox.setDisable(true);
 		ObservableList<String> packageValidityValues = FXCollections.observableArrayList(packageValidityService.findAllNames());
+		packageValidityValues.add("inne");
 		packageValidityComboBox.setItems(packageValidityValues);
 		packageValidityComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
 			if(newValue.equals("inne")) {

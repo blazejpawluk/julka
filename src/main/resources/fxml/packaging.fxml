@@ -52,23 +52,6 @@
 
 				</VBox>
 
-				<!-- type -->
-				<VBox fx:id="typeBox"
-					minWidth="400"
-					maxWidth="400"
-					styleClass="labelled-field">
-				
-					<Label fx:id="typeLabel"
-						text="nazwa"
-						styleClass="field-label"/>
-
-					<ComboBox fx:id="typeComboBox"
-						minWidth="400"
-						maxWidth="400"
-						prefHeight="30"/>
-
-				</VBox>
-
 				<!-- save button -->
 				<Button fx:id="saveButton"
 					text="zapisz"

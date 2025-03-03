@@ -88,6 +88,7 @@ public class StructureScene {
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nową strukturę miękiszu: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.STRUCTURE);
 				} else {
+					structureService.deleteStructure(chosenStructure);
 					structureService.updateStructure(chosenStructure, nameField.getText());
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Edytowano strukturę miękiszu: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.STRUCTURE);

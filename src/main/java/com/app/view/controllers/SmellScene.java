@@ -88,6 +88,7 @@ public class SmellScene {
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nowy zapach: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.SMELL);
 				} else {
+					smellService.deleteSmell(chosenSmell);
 					smellService.updateSmell(chosenSmell, nameField.getText());
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Edytowano zapach: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.SMELL);

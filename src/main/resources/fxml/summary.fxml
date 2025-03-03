@@ -42,7 +42,7 @@
 						styleClass="labelled-field">
 
 						<Label fx:id="endingDateLabel"
-							text="data początkowa"
+							text="data końcowa"
 							styleClass="field-label"/>
 
 						<DatePicker fx:id="endingDatePicker"

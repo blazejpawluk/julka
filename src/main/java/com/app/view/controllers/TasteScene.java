@@ -88,6 +88,7 @@ public class TasteScene {
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nowy smak: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.TASTE);
 				} else {
+					tasteService.deleteTaste(chosenTaste);
 					tasteService.updateTaste(chosenTaste, nameField.getText());
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Edytowano smak: " + nameField.getText());
 					SceneManager.getInstance().setScene(SceneType.TASTE);

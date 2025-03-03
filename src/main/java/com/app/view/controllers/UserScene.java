@@ -41,6 +41,9 @@ public class UserScene {
 	private ComboBox<String> typeComboBox;
 
 	@FXML
+	private Button saveButton;
+
+	@FXML
 	private Button deleteButton;
 
 	@FXML
@@ -71,7 +74,7 @@ public class UserScene {
 					nameField.setEditable(true);
 					surnameField.setEditable(true);
 					loginField.setEditable(true);
-					typeComboBox.setEditable(true);
+					typeComboBox.setDisable(false);
 
 					chosenUser = null;
 
@@ -79,6 +82,7 @@ public class UserScene {
 					surnameField.setText("");
 					loginField.setText("");
 					
+					saveButton.setVisible(true);
 					deleteButton.setVisible(false);
 				} else {
 					chosenUser = users.get(newValue);
@@ -87,20 +91,22 @@ public class UserScene {
 						nameField.setEditable(true);
 						surnameField.setEditable(true);
 						loginField.setEditable(true);
-						typeComboBox.setEditable(true);
+						typeComboBox.setDisable(false);
+						saveButton.setVisible(true);
 						deleteButton.setVisible(true);
 					} else {
 						nameField.setEditable(false);
 						surnameField.setEditable(false);
 						loginField.setEditable(false);
-						typeComboBox.setEditable(false);
+						typeComboBox.setDisable(true);
+						saveButton.setVisible(false);
 						deleteButton.setVisible(false);
 					}
 
 					nameField.setText(chosenUser.getName());
 					surnameField.setText(chosenUser.getSurname());
 					loginField.setText(chosenUser.getLogin());
-
+					typeComboBox.setValue(chosenUser.getType().equals("A") ? "Admin" : "Technolog");
 				}
 			}
 
@@ -147,7 +153,7 @@ public class UserScene {
 					chosenUser.setSurname(surnameField.getText());
 					chosenUser.setLogin(loginField.getText());
 					chosenUser.setPassword("password");
-					chosenUser.setType("" + typeComboBox.getValue().charAt(0));
+					chosenUser.setType(typeComboBox.getValue().equals("Admin") ? "A" : "T");
 					userService.saveUser(chosenUser);
 					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Zapisano nowego pracownika: " + nameField.getText() + " " + surnameField.getText() + "\n nowe hasło: password, zmień je po zalogowaniu na nowe konto z zakładce konto.");
 					SceneManager.getInstance().setScene(SceneType.USERS);
