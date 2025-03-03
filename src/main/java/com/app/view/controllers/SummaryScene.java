@@ -1,13 +1,14 @@
 package com.app.view.controllers;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.sql.Date;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
 
 import com.app.service.GeneralService;
-import com.app.service.ProductService;
+import com.app.service.ReportService;
 import com.app.summary.FileGenerator;
 import com.app.summary.ReportDTO;
 import com.app.view.components.PopUp;
@@ -24,7 +25,7 @@ import javafx.stage.FileChooser.ExtensionFilter;
 
 @Controller
 public class SummaryScene {
-	private ProductService productService;
+	private ReportService reportService;
 	private GeneralService generalService;
 
 	@FXML
@@ -36,14 +37,14 @@ public class SummaryScene {
 	@FXML
 	private ComboBox<String> productComboBox;
 
-	public SummaryScene(ProductService productService, GeneralService generalService) {
-		this.productService = productService;
+	public SummaryScene(ReportService reportService, GeneralService generalService) {
+		this.reportService = reportService;
 		this.generalService = generalService;
 	}
 
 	@FXML
 	public void initialize() {
-		ObservableList<String> productValues = FXCollections.observableArrayList(productService.findAllNames());
+		ObservableList<String> productValues = FXCollections.observableArrayList(reportService.getProductNames());
 		productComboBox.setItems(productValues);
 		productComboBox.setEditable(true);
 		productComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
@@ -73,7 +74,11 @@ public class SummaryScene {
 				);
 				FileGenerator.summary(list, file);
 				new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano podsumowanie", "Zapisano podsumowanie w pliku " + file.getName());
-			} catch(Exception e) {System.out.println(e);}
+			} catch(FileNotFoundException e) {
+				new PopUp(AlertType.INFORMATION, "Błąd", "Nie można zapisać pliku", "Plik jest otwarty w innej aplikacji. Zamknij ją i spróbuj ponownie.");
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
 		}
 	}
 

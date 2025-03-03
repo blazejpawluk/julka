@@ -6,7 +6,7 @@ import com.app.service.ProductService;
 import javafx.scene.control.ComboBox;
 
 public class ProductValidator {
-	public static Product format(ComboBox<String> comboBox, ProductService productService) throws IllegalArgumentException {
+	public static String format(ComboBox<String> comboBox, ProductService productService) throws IllegalArgumentException {
 		String name = comboBox.getValue();
 		if(name == null || name.equals("")) {
 			throw new IllegalArgumentException("Pole zmiana nie może być puste. ");
@@ -15,6 +15,6 @@ public class ProductValidator {
 		if(product == null) {
 			throw new IllegalArgumentException("Taki produkt nie istnieje. ");
 		}
-		return product;
+		return product.getName();
 	} 	
 }

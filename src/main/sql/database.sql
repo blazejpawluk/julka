@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS reports(
 	report_id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 	date TIMESTAMP NOT NULL,
 	production_shift ENUM('1', '2', '3') NOT NULL,
-	product_id BIGINT NOT NULL, 
+	product_name VARCHAR(255) NOT NULL,
 	appearance VARCHAR(255) NOT NULL,
 	structure VARCHAR(255) NOT NULL,
 	taste VARCHAR(255) NOT NULL,
@@ -45,9 +45,8 @@ CREATE TABLE IF NOT EXISTS reports(
 	user_id BIGINT NOT NULL,
 	user_shift ENUM('1', '2', '3') NOT NULL,
 
-	UNIQUE(product_id, date, production_shift, packaging),
+	UNIQUE(product_name, date, production_shift, packaging),
 	
-	FOREIGN KEY reports_fk_product(product_id) REFERENCES products(product_id),
 	FOREIGN KEY reports_fk_user(user_id) REFERENCES users(user_id)
 );
 
@@ -116,7 +115,7 @@ BEGIN
 	DECLARE query TEXT;
 
 	SET query = CONCAT(
-		'SELECT r.report_id, p.name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift, ',
+		'SELECT r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift, ',
 			'MAX(CASE WHEN rm.value_number = 1 THEN rm.value END) AS m1, ',
 			'MAX(CASE WHEN rm.value_number = 2 THEN rm.value END) AS m2, ',
 			'MAX(CASE WHEN rm.value_number = 3 THEN rm.value END) AS m3, ',
@@ -128,11 +127,10 @@ BEGIN
 			'MAX(CASE WHEN rm.value_number = 9 THEN rm.value END) AS m9, ',
 			'MAX(CASE WHEN rm.value_number = 10 THEN rm.value END) AS m10, ',
 			'AVG(rm.value) AS average ',
-		'FROM reports r JOIN products p ON r.product_id = p.product_id ',
-			'JOIN users u ON r.user_id = u.user_id ',
+		'FROM reports r JOIN users u ON r.user_id = u.user_id ',
 			'JOIN report_masses rm ON r.report_id = rm.report_id ',
-		'WHERE r.date BETWEEN ? AND ? AND p.name LIKE ? ',
-		'GROUP BY r.report_id, p.name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift'
+		'WHERE r.date BETWEEN ? AND ? AND r.product_name LIKE ? ',
+		'GROUP BY r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift'
 	);
 
 	PREPARE STATEMENT FROM query;

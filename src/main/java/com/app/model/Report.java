@@ -26,9 +26,8 @@ public class Report {
 	@Column(name = "production_shift", nullable = false)
 	private String productionShift;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "product_id", nullable = false)
-    private Product product;
+    @Column(name = "product_name", nullable = false)
+    private String product;
 
 	@Column(name = "appearance")
 	private String appearance;
@@ -66,7 +65,7 @@ public class Report {
 		this.productionShift = productionShift;
 	}
 
-	public void setProduct(Product product) {
+	public void setProduct(String product) {
 		this.product = product;
 	}
 

@@ -138,4 +138,9 @@ public class ChangePasswordScene {
 			errorLabel.setVisible(true);
 		}
 	}
+
+	@FXML
+	public void handleReturn() {
+		SceneManager.getInstance().getStage().setScene(SceneStorage.accountScene);
+	}
 }
