@@ -4,12 +4,9 @@ import java.sql.Date;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -50,9 +47,8 @@ public class Report {
 	@Column(name = "accepted")
 	private Boolean accepted;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+	@Column(name = "user")
+    private String user;
 
 	@Column(name = "user_shift")
 	private String userShift;
@@ -97,7 +93,7 @@ public class Report {
 		this.accepted = accepted;
 	}
 
-	public void setUser(User user) {
+	public void setUser(String user) {
 		this.user = user;
 	}
 

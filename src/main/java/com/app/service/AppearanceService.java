@@ -25,7 +25,20 @@ public class AppearanceService {
 		return names;
 	}
 
-	public void saveAppearance(Appearance appearance) {
-		appearanceRepository.save(appearance);
+	public Appearance saveAppearance(Appearance appearance) {
+		return appearanceRepository.save(appearance);
+	}
+
+	public Appearance findAppearanceByName(String name) {
+		return appearanceRepository.findByName(name).orElse(null);
+	}
+
+	public Appearance updateAppearance(Appearance appearance, String newName) {
+		appearance.setName(newName);
+		return appearanceRepository.save(appearance);
+	}
+
+	public void deleteAppearance(Appearance appearance) {
+		appearanceRepository.delete(appearance);
 	}
 }

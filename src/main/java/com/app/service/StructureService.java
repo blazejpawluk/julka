@@ -28,4 +28,17 @@ public class StructureService {
 	public void saveStructure(Structure structure) {
 		structureRepository.save(structure);
 	}
+
+	public Structure findStructureByName(String name) {
+		return structureRepository.findByName(name).orElse(null);
+	}
+
+	public Structure updateStructure(Structure structure, String newName) {
+		structure.setName(newName);
+		return structureRepository.save(structure);
+	}
+
+	public void deleteStructure(Structure structure) {
+		structureRepository.delete(structure);
+	}
 }

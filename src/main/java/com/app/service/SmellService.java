@@ -28,4 +28,17 @@ public class SmellService {
 	public void saveSmell(Smell smell) {
 		smellRepository.save(smell);
 	}
+
+	public Smell findSmellByName(String name) {
+		return smellRepository.findByName(name).orElse(null);
+	}
+
+	public Smell updateSmell(Smell smell, String newName) {
+		smell.setName(newName);
+		return smellRepository.save(smell);
+	}
+
+	public void deleteSmell(Smell smell) {
+		smellRepository.delete(smell);
+	}
 }

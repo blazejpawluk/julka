@@ -14,8 +14,7 @@ CREATE TABLE IF NOT EXISTS users(
 );
 
 INSERT INTO users(login, password, name, surname, acc_type) VALUES
-	('login1', 'pass', 'Jan', 'Kowalski', 'T'),
-	('login2', 'pass', 'Anna', 'Nowak', 'A');
+	('admin', 'adminpassword123', 'Admin', 'Admin', 'A');
 
 CREATE TABLE IF NOT EXISTS products(
 	product_id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -23,12 +22,6 @@ CREATE TABLE IF NOT EXISTS products(
 
 	UNIQUE(name)
 );
-
-INSERT INTO products(name) VALUES
-	('chleb'),
-	('bułka'),
-	('pączek'),
-	('pizzerka');
 
 CREATE TABLE IF NOT EXISTS reports(
 	report_id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -42,12 +35,10 @@ CREATE TABLE IF NOT EXISTS reports(
 	packaging BOOLEAN NOT NULL,
 	package_validation VARCHAR(255),
 	accepted BOOLEAN NOT NULL,
-	user_id BIGINT NOT NULL,
+	user VARCHAR(255) NOT NULL,
 	user_shift ENUM('1', '2', '3') NOT NULL,
 
-	UNIQUE(product_name, date, production_shift, packaging),
-	
-	FOREIGN KEY reports_fk_user(user_id) REFERENCES users(user_id)
+	UNIQUE(product_name, date, production_shift, packaging)
 );
 
 CREATE TABLE IF NOT EXISTS report_masses(
@@ -63,46 +54,21 @@ CREATE TABLE IF NOT EXISTS appearance(
 	name VARCHAR(255) NOT NULL PRIMARY KEY
 );
 
-INSERT INTO appearance(name) VALUES
-	('ładny'),
-	('brzydki'),
-	('inny');
-
 CREATE TABLE IF NOT EXISTS structure(
 	name VARCHAR(255) NOT NULL PRIMARY KEY
 );
-
-INSERT INTO structure(name) VALUES
-	('miękki'),
-	('twardy'),
-	('inna');
 
 CREATE TABLE IF NOT EXISTS taste(
 	name VARCHAR(255) NOT NULL PRIMARY KEY
 );
 
-INSERT INTO taste(name) VALUES
-	('smaczny'),
-	('ble'),
-	('inny');
-
 CREATE TABLE IF NOT EXISTS smell(
 	name VARCHAR(255) NOT NULL PRIMARY KEY
 );
 
-INSERT INTO smell(name) VALUES
-	('pachnący'),
-	('śmierdzący'),
-	('inny');
-
 CREATE TABLE IF NOT EXISTS package_validation(
 	name VARCHAR(255) NOT NULL PRIMARY KEY
 );
-
-INSERT INTO package_validation(name) VALUES
-	('szczelne'),
-	('dziurawe'),
-	('inne');
 
 DELIMITER $$
 
@@ -115,7 +81,7 @@ BEGIN
 	DECLARE query TEXT;
 
 	SET query = CONCAT(
-		'SELECT r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift, ',
+		'SELECT r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, r.user, r.user_shift, ',
 			'MAX(CASE WHEN rm.value_number = 1 THEN rm.value END) AS m1, ',
 			'MAX(CASE WHEN rm.value_number = 2 THEN rm.value END) AS m2, ',
 			'MAX(CASE WHEN rm.value_number = 3 THEN rm.value END) AS m3, ',
@@ -127,10 +93,9 @@ BEGIN
 			'MAX(CASE WHEN rm.value_number = 9 THEN rm.value END) AS m9, ',
 			'MAX(CASE WHEN rm.value_number = 10 THEN rm.value END) AS m10, ',
 			'AVG(rm.value) AS average ',
-		'FROM reports r JOIN users u ON r.user_id = u.user_id ',
-			'JOIN report_masses rm ON r.report_id = rm.report_id ',
+		'FROM reports r JOIN report_masses rm ON r.report_id = rm.report_id ',
 		'WHERE r.date BETWEEN ? AND ? AND r.product_name LIKE ? ',
-		'GROUP BY r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, CONCAT(u.name, " ", u.surname), r.user_shift'
+		'GROUP BY r.report_id, r.product_name, r.date, r.production_shift, r.appearance, r.structure, r.taste, r.smell, r.packaging, r.package_validation, r.accepted, r.user, r.user_shift'
 	);
 
 	PREPARE STATEMENT FROM query;

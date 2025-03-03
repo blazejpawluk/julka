@@ -52,4 +52,20 @@ public class UserService {
 		user.setPassword(newPassword);
 		return userRepository.save(user);
 	}
+
+	public User saveUser(User user) {
+		return userRepository.save(user);
+	}
+
+	public User updateUserData(User user, String name, String surname, String login, String type) {
+		user.setName(name);
+		user.setSurname(surname);
+		user.setLogin(login);
+		user.setType(type);
+		return userRepository.save(user);
+	}
+
+	public void deleteUser(User user) {
+		userRepository.delete(user);
+	}
 }

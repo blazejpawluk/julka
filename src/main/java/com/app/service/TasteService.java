@@ -28,4 +28,17 @@ public class TasteService {
 	public void saveTaste(Taste taste) {
 		tasteRepository.save(taste);
 	}
+
+	public Taste findTasteByName(String name) {
+		return tasteRepository.findByName(name).orElse(null);
+	}
+
+	public Taste updateTaste(Taste taste, String newName) {
+		taste.setName(newName);
+		return tasteRepository.save(taste);
+	}
+
+	public void deleteTaste(Taste taste) {
+		tasteRepository.delete(taste);
+	}
 }

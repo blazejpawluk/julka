@@ -28,4 +28,17 @@ public class PackageValidityService {
 	public void savePackageValidity(PackageValidity packageValidity) {
 		packageValidityRepository.save(packageValidity);
 	}
+
+	public PackageValidity findPackageValidityByName(String name) {
+		return packageValidityRepository.findByName(name).orElse(null);
+	}
+
+	public PackageValidity updatePackageValidity(PackageValidity packageValidity, String newName) {
+		packageValidity.setName(newName);
+		return packageValidityRepository.save(packageValidity);
+	}
+
+	public void deletePackageValidity(PackageValidity packageValidity) {
+		packageValidityRepository.delete(packageValidity);
+	}
 }

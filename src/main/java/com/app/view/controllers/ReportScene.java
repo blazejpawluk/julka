@@ -332,7 +332,7 @@ public class ReportScene {
 			try {report.setPackageValidity(packagingCheckBox.isSelected() ? PropertyValidator.format(packageValidityComboBox, packageValidityOtherField) : null);} 
 			catch (IllegalArgumentException e) {errorMsg += "Pole poprawność opakowania" + e.getMessage();}
 			report.setAccepted(acceptedCheckBox.isSelected());
-			report.setUser(userService.findById(App.userId));
+			report.setUser(userService.findById(App.userId).getName() + " " + userService.findById(App.userId).getSurname());
 			try {report.setUserShift(ShiftValidator.format(userShiftComboBox));} 
 			catch(IllegalArgumentException e) {errorMsg += "Pole zmiana technologa " + e.getMessage();}
 			try {MassesValidator.check();} 

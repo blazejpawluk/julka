@@ -30,6 +30,10 @@ public class User {
 	@Column(name = "acc_type")
 	private String type;
 
+	public Long getId() {
+		return id;
+	}
+
 	public String getLogin() {
 		return login;
 	}
@@ -64,5 +68,9 @@ public class User {
 
 	public void setSurname(String surname) {
 		this.surname = surname;
+	}
+
+	public void setType(String type) {
+		this.type = type;
 	}
 }

@@ -1,0 +1,79 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:controller="com.app.view.controllers.AppearanceScene"
+	xmlns="http://javafx.com/javafx/21" 
+	xmlns:fx="http://javafx.com/fxml/1"
+	stylesheets="@../css/style.css">
+
+	<!-- header -->
+	<top>
+		<fx:include source="header.fxml"/>
+	</top>
+
+	<!-- content -->
+	<center>
+		<ScrollPane fx:id="scrollPane">
+			<VBox fx:id="content"
+				styleClass="content-box">
+
+				<!-- appearance -->
+				<VBox fx:id="appearanceBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+				
+					<Label fx:id="appearanceLabel"
+						text="wygląd zewnętrzny"
+						styleClass="field-label"/>
+
+					<ComboBox fx:id="appearanceComboBox"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- name -->
+				<VBox fx:id="nameBox"
+					minWidth="400"
+					maxWidth="400"
+					styleClass="labelled-field">
+				
+					<Label fx:id="nameLabel"
+						text="nazwa"
+						styleClass="field-label"/>
+
+					<TextField fx:id="nameField"
+						minWidth="400"
+						maxWidth="400"
+						prefHeight="30"/>
+
+				</VBox>
+
+				<!-- save button -->
+				<Button fx:id="saveButton"
+					text="zapisz"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleSave"/>
+
+				<!-- delete button -->
+				<Button fx:id="deleteButton"
+					text="usuń"
+					minWidth="200"
+					maxWidth="200"
+					prefHeight="30"
+					onAction="#handleDelete"/>
+				
+				<!-- error label -->
+				<Label fx:id="errorLabel"
+					styleClass="error-label"/>
+
+			</VBox>
+		</ScrollPane>
+	</center>
+
+</BorderPane>
