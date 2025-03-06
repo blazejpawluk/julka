@@ -13,9 +13,6 @@ CREATE TABLE IF NOT EXISTS users(
 	UNIQUE(login)
 );
 
-INSERT INTO users(login, password, name, surname, acc_type) VALUES
-	('admin', 'adminpassword123', 'Admin', 'Admin', 'A');
-
 CREATE TABLE IF NOT EXISTS products(
 	product_id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 	name VARCHAR(255) NOT NULL,
