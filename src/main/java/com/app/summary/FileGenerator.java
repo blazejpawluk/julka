@@ -27,9 +27,10 @@ public class FileGenerator {
 			"zapach",
 			"opakowanie",
 			"poprawność opakowania",
-			"zwolnione do wydania",
 			"technolog",
 			"zmiana technologa",
+			"średnia masa",
+			"zwolnione do wydania",
 			"pomiar 1",
 			"pomiar 2",
 			"pomiar 3",
@@ -39,8 +40,7 @@ public class FileGenerator {
 			"pomiar 7",
 			"pomiar 8",
 			"pomiar 9",
-			"pomiar 10",
-			"średnia masa"
+			"pomiar 10"
 		};
 		for(int i = 0; i < headers.length; i++) {
 			Cell cell = headerRow.createCell(i);
@@ -58,22 +58,22 @@ public class FileGenerator {
 			row.createCell(5).setCellValue(reportDTO.structre);
 			row.createCell(6).setCellValue(reportDTO.taste);
 			row.createCell(7).setCellValue(reportDTO.smell);
-			row.createCell(8).setCellValue(reportDTO.packaging);
+			row.createCell(8).setCellValue(reportDTO.packaging ? "TAK" : "NIE");
 			row.createCell(9).setCellValue(reportDTO.packageValidation);
-			row.createCell(10).setCellValue(reportDTO.accepted);
-			row.createCell(11).setCellValue(reportDTO.user);
-			row.createCell(12).setCellValue(reportDTO.userShift);
-			row.createCell(13).setCellValue(reportDTO.mass1);
-			row.createCell(14).setCellValue(reportDTO.mass2);
-			row.createCell(15).setCellValue(reportDTO.mass3);
-			row.createCell(16).setCellValue(reportDTO.mass4);
-			row.createCell(17).setCellValue(reportDTO.mass5);
-			row.createCell(18).setCellValue(reportDTO.mass6);
-			row.createCell(19).setCellValue(reportDTO.mass7);
-			row.createCell(20).setCellValue(reportDTO.mass8);
-			row.createCell(21).setCellValue(reportDTO.mass9);
-			row.createCell(22).setCellValue(reportDTO.mass10);
-			row.createCell(23).setCellValue(reportDTO.averageMass);
+			row.createCell(10).setCellValue(reportDTO.user);
+			row.createCell(11).setCellValue(reportDTO.userShift);
+			row.createCell(12).setCellValue(reportDTO.averageMass);
+			row.createCell(13).setCellValue(reportDTO.accepted ? "TAK" : "NIE");
+			row.createCell(14).setCellValue(reportDTO.mass1);
+			row.createCell(15).setCellValue(reportDTO.mass2);
+			row.createCell(16).setCellValue(reportDTO.mass3);
+			row.createCell(17).setCellValue(reportDTO.mass4);
+			row.createCell(18).setCellValue(reportDTO.mass5);
+			row.createCell(19).setCellValue(reportDTO.mass6);
+			row.createCell(20).setCellValue(reportDTO.mass7);
+			row.createCell(21).setCellValue(reportDTO.mass8);
+			row.createCell(22).setCellValue(reportDTO.mass9);
+			row.createCell(23).setCellValue(reportDTO.mass10);
 		}
 
 		for(int i = 0; i < headers.length; i++) {
@@ -84,7 +84,5 @@ public class FileGenerator {
 			workbook.write(fileOut);
 		}
 		workbook.close();
-
-		// return file;
 	}
 }

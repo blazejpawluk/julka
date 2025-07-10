@@ -21,6 +21,12 @@
 		onAction="#reportClicked"
 		styleClass="header-button"/>
 
+	<Button fx:id="reportListButton"
+		text="ukończone"
+		prefHeight="60"
+		onAction="#reportListClicked"
+		styleClass="header-button"/>
+
 	<Button fx:id="baseButton"
 		text="baza danych"
 		prefHeight="60"

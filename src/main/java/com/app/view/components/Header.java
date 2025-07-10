@@ -49,6 +49,15 @@ public class Header {
 	}
 
 	@FXML
+	public void reportListClicked() {
+		try {
+			SceneManager.getInstance().setScene(SceneType.REPORT_LIST);
+		} catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@FXML
 	public void baseClicked() {
 		try {
 			SceneManager.getInstance().setScene(SceneType.BASE);
