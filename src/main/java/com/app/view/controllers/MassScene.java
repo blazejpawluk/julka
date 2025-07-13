@@ -38,6 +38,10 @@ public class MassScene {
 			fields[i].getStyleClass().add("labelled-field");
 			fields[i].setMinWidth(300);
 			fields[i].setMaxWidth(300);
+
+			if (MassesStorage.values[i] != null) {
+				textField.setText(MassesStorage.values[i].toString());
+			}
 		}
 
 		fieldContainer.getChildren().addAll(fields);

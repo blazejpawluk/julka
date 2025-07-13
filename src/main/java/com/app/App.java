@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ApplicationContext;
 
+import com.app.model.Report;
 import com.app.view.SceneManager;
 import com.app.view.SceneType;
 
@@ -18,6 +19,7 @@ public class App extends Application {
 
     public static Long userId;
     public static String userType;
+    public static Report report;
 
     @Override
     public void init() {

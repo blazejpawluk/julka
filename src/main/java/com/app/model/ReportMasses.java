@@ -39,4 +39,8 @@ public class ReportMasses {
 	public void setValue(Integer value) {
 		this.value = value;
 	}
+
+	public Integer getValue() {
+		return value;
+	}
 }

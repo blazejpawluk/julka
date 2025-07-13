@@ -1,7 +1,9 @@
 package com.app.view.controllers;
 
 import java.io.IOException;
+import java.sql.Date;
 import java.time.LocalDate;
+import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 
@@ -296,6 +298,58 @@ public class ReportScene {
 		Platform.runLater(() -> {
 			SceneStorage.reportScene = errorLabel.getScene();
 		});
+
+		if (App.report != null) {
+			datePicker.setValue(Optional.ofNullable(App.report.getDate()).map(Date::toLocalDate).orElse(LocalDate.now()));
+			
+			productionShiftComboBox.setValue(App.report.getProductionShift());
+			
+			productComboBox.setValue(App.report.getProduct());
+
+			if (appearanceValues.contains(App.report.getAppearance())) {
+				appearanceComboBox.setValue(App.report.getAppearance());
+			} else {
+				appearanceComboBox.setValue("inny");
+				appearanceOtherField.setText(App.report.getAppearance());
+			}
+
+			if (structureValues.contains(App.report.getStructure())) {
+				structureComboBox.setValue(App.report.getStructure());
+			} else {
+				structureComboBox.setValue("inna");
+				structureOtherField.setText(App.report.getStructure());
+			}
+
+			if (tasteValues.contains(App.report.getTaste())) {
+				tasteComboBox.setValue(App.report.getTaste());
+			} else {
+				tasteComboBox.setValue("inny");
+				tasteOtherField.setText(App.report.getTaste());
+			}
+
+			if (smellValues.contains(App.report.getSmell())) {
+				smellComboBox.setValue(App.report.getSmell());
+			} else {
+				smellComboBox.setValue("inny");
+				smellOtherField.setText(App.report.getSmell());
+			}
+
+			packagingCheckBox.setSelected(App.report.getPackaging());
+			
+			packageValidityComboBox.setDisable(!App.report.getPackaging());
+			if (App.report.getPackaging()) {
+				if (packageValidityValues.contains(App.report.getPackageValidity())) {
+					packageValidityComboBox.setValue(App.report.getPackageValidity());
+				} else {
+					packageValidityComboBox.setValue("inne");
+					packageValidityOtherField.setText(App.report.getPackageValidity());
+				}
+			}
+
+			userShiftComboBox.setValue(App.report.getUserShift());
+
+			acceptedCheckBox.setSelected(App.report.getAccepted());
+		}
 	}
 
 	@FXML
@@ -317,55 +371,60 @@ public class ReportScene {
 	@FXML
 	public void saveReport() {
 		Report report = new Report();
-			String errorMsg = "";
+		if (App.report != null) report = App.report;
+		String errorMsg = "";
 
-			try {report.setDate(DateValidator.format(datePicker));} 
-			catch (IllegalArgumentException e) {errorMsg += e.getMessage();}
-			try {report.setProductionShift(ShiftValidator.format(productionShiftComboBox));} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole zmiana produkcyjna " + e.getMessage();}
-			try {report.setProduct(ProductValidator.format(productComboBox, productService));} 
-			catch (IllegalArgumentException e) {errorMsg += e.getMessage();}
-			try {report.setAppearance(PropertyValidator.format(appearanceComboBox, appearanceOtherField));} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole wygląd zewnętrzny" + e.getMessage();}
-			try {report.setStructure(PropertyValidator.format(structureComboBox, structureOtherField));} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole struktura miękiszu" + e.getMessage();}
-			try {report.setTaste(PropertyValidator.format(tasteComboBox, tasteOtherField));} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole smak" + e.getMessage();}
-			try {report.setSmell(PropertyValidator.format(smellComboBox, smellOtherField));} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole zapach" + e.getMessage();}
-			report.setPackaging(packagingCheckBox.isSelected());
-			try {report.setPackageValidity(packagingCheckBox.isSelected() ? PropertyValidator.format(packageValidityComboBox, packageValidityOtherField) : null);} 
-			catch (IllegalArgumentException e) {errorMsg += "Pole poprawność opakowania" + e.getMessage();}
-			report.setAccepted(acceptedCheckBox.isSelected());
-			report.setUser(userService.findById(App.userId).getName() + " " + userService.findById(App.userId).getSurname());
-			try {report.setUserShift(ShiftValidator.format(userShiftComboBox));} 
-			catch(IllegalArgumentException e) {errorMsg += "Pole zmiana technologa " + e.getMessage();}
-			try {MassesValidator.check();} 
-			catch(IllegalArgumentException e) {errorMsg += e.getMessage();}
+		try {report.setDate(DateValidator.format(datePicker));} 
+		catch (IllegalArgumentException e) {errorMsg += e.getMessage();}
+		try {report.setProductionShift(ShiftValidator.format(productionShiftComboBox));} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole zmiana produkcyjna " + e.getMessage();}
+		try {report.setProduct(ProductValidator.format(productComboBox, productService));} 
+		catch (IllegalArgumentException e) {errorMsg += e.getMessage();}
+		try {report.setAppearance(PropertyValidator.format(appearanceComboBox, appearanceOtherField));} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole wygląd zewnętrzny" + e.getMessage();}
+		try {report.setStructure(PropertyValidator.format(structureComboBox, structureOtherField));} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole struktura miękiszu" + e.getMessage();}
+		try {report.setTaste(PropertyValidator.format(tasteComboBox, tasteOtherField));} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole smak" + e.getMessage();}
+		try {report.setSmell(PropertyValidator.format(smellComboBox, smellOtherField));} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole zapach" + e.getMessage();}
+		report.setPackaging(packagingCheckBox.isSelected());
+		try {report.setPackageValidity(packagingCheckBox.isSelected() ? PropertyValidator.format(packageValidityComboBox, packageValidityOtherField) : null);} 
+		catch (IllegalArgumentException e) {errorMsg += "Pole poprawność opakowania" + e.getMessage();}
+		report.setAccepted(acceptedCheckBox.isSelected());
+		report.setUser(userService.findById(App.userId).getName() + " " + userService.findById(App.userId).getSurname());
+		try {report.setUserShift(ShiftValidator.format(userShiftComboBox));} 
+		catch(IllegalArgumentException e) {errorMsg += "Pole zmiana technologa " + e.getMessage();}
+		try {MassesValidator.check();} 
+		catch(IllegalArgumentException e) {errorMsg += e.getMessage();}
 
-			if(!errorMsg.equals("")) {
-				errorLabel.setVisible(true);
-				errorLabel.setText(errorMsg);
-			} else {
-				try {
-					report = reportService.saveReport(report);
+		if(!errorMsg.equals("")) {
+			errorLabel.setVisible(true);
+			errorLabel.setText(errorMsg);
+		} else {
+			try {
+				report = reportService.saveReport(report);
+				if (App.report != null) reportMassesService.deleteByReport(App.report);
 
-					for(int i = 0; i < 10; i++) {
-						ReportMasses masses = new ReportMasses();
-						masses.setReport(report);
-						masses.setValueNumber(i+1);
-						masses.setValue(MassesStorage.values[i]);
+				for(int i = 0; i < 10; i++) {
+					ReportMasses masses = new ReportMasses();
+					masses.setReport(report);
+					masses.setValueNumber(i+1);
+					masses.setValue(MassesStorage.values[i]);
 
-						reportMassesService.save(masses);
-					}
-
-					new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Raport został zapisany do bazy danych");
-					SceneManager.getInstance().setScene(SceneType.REPORT);
-				} catch(Exception e) {
-					errorLabel.setVisible(true);
-					errorLabel.setText("Raport dla tego produktu, z tego dnia, z tej zmiany i o tym samym opakowaniu został już dodany");
+					reportMassesService.save(masses);
 				}
+
+				new PopUp(AlertType.INFORMATION, "Sukces", "Zapisano", "Raport został zapisany do bazy danych");
+				App.report = null;
+				for (int i = 0; i < 10; i++) MassesStorage.values[i] = null;
+				SceneManager.getInstance().setScene(SceneType.REPORT);
+			} catch(Exception e) {
+				System.out.println(e);
+				errorLabel.setVisible(true);
+				errorLabel.setText("Raport dla tego produktu, z tego dnia, z tej zmiany i o tym samym opakowaniu został już dodany");
 			}
+		}
 	}
 
 	private void filterList(ComboBox<String> comboBox, ObservableList<String> list) {

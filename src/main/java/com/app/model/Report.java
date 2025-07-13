@@ -57,47 +57,95 @@ public class Report {
 		this.date = date;
 	}
 
+	public Date getDate() {
+		return date;
+	}
+
 	public void setProductionShift(String productionShift) {
 		this.productionShift = productionShift;
+	}
+
+	public String getProductionShift() {
+		return productionShift;
 	}
 
 	public void setProduct(String product) {
 		this.product = product;
 	}
 
+	public String getProduct() {
+		return product;
+	}
+
 	public void setAppearance(String appearance) {
 		this.appearance = appearance;
+	}
+
+	public String getAppearance() {
+		return appearance;
 	}
 
 	public void setStructure(String structure) {
 		this.structure = structure;
 	}
 
+	public String getStructure() {
+		return structure;
+	}
+
 	public void setTaste(String taste) {
 		this.taste = taste;
+	}
+
+	public String getTaste() {
+		return taste;
 	}
 
 	public void setSmell(String smell) {
 		this.smell = smell;
 	}
 
+	public String getSmell() {
+		return smell;
+	}
+
 	public void setPackaging(Boolean packaging) {
 		this.packaging = packaging;
+	}
+
+	public Boolean getPackaging() {
+		return packaging;
 	}
 
 	public void setPackageValidity(String packageValidity) {
 		this.packageValidity = packageValidity;
 	}
 
+	public String getPackageValidity() {
+		return packageValidity;
+	}
+
 	public void setAccepted(Boolean accepted) {
 		this.accepted = accepted;
+	}
+
+	public Boolean getAccepted() {
+		return accepted;
 	}
 
 	public void setUser(String user) {
 		this.user = user;
 	}
 
+	public String getUser() {
+		return user;
+	}
+
 	public void setUserShift(String userShift) {
 		this.userShift = userShift;
+	}
+
+	public String getUserShift() {
+		return userShift;
 	}
 }

@@ -26,7 +26,7 @@ public class ReportService {
 		return reportRepository.getProducts();
 	}
 
-	public List<String> getReports() {
-		return reportRepository.getReports(userService.getUserName(App.userId), new Date(System.currentTimeMillis()));
+	public List<Report> getReports() {
+		return reportRepository.findByUserAndDate(userService.getUserName(App.userId), new Date(System.currentTimeMillis()));
 	}
 }
